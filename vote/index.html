@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miss & Mister Master AHN 2025 — Vote Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --accent-1:#ff7a00;
+  --accent-2:#3b6bf0;
+  --accent-3:#ff3c78;
+  --glass:rgba(255,255,255,0.85);
+  --shadow:rgba(0,0,0,0.12);
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',sans-serif;}
+body{background:var(--bg);color:#0f172a;}
+.page{max-width:1200px;margin:0 auto;padding:20px;}
+header.hero{
+  position:relative;
+  border-radius:24px;
+  padding:60px 20px;
+  text-align:center;
+  color:white;
+  background:linear-gradient(135deg,var(--accent-1),var(--accent-2),var(--accent-3),var(--accent-1));
+  background-size:400% 400%;
+  animation:gradientBG 15s ease infinite;
+  box-shadow:0 12px 40px rgba(0,0,0,0.2);
+}
+@keyframes gradientBG{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+.hero h1{font-size:3rem;margin-bottom:12px;text-shadow:0 3px 12px rgba(0,0,0,0.25);}
+.hero .subtitle{font-size:1.3rem;color:rgba(255,255,255,0.9);margin-bottom:20px;}
+.hero .meta{display:flex;justify-content:center;gap:40px;font-weight:700;font-size:1.1rem;}
+.admin-btn{
+  position:absolute;top:20px;right:20px;
+  background:rgba(255,255,255,0.25);
+  backdrop-filter:blur(6px);
+  border:none;color:white;
+  padding:12px 20px;
+  border-radius:14px;
+  font-weight:700;cursor:pointer;
+  transition:0.3s;
+}
+.admin-btn:hover{background:rgba(255,255,255,0.4);transform:scale(1.05);}
+.grid{display:grid;grid-template-columns:1fr;gap:24px;margin-top:40px;}
+.card{background:var(--card);border-radius:20px;padding:32px;box-shadow:0 12px 36px var(--shadow);}
+.candidates{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px;}
+.candidate{
+  background:#fff;border-radius:20px;overflow:hidden;
+  box-shadow:0 8px 20px var(--shadow);
+  display:flex;flex-direction:column;
+  transition:transform 0.4s,box-shadow 0.4s;
+}
+.candidate:hover{transform:translateY(-12px);box-shadow:0 20px 40px var(--shadow);}
+.thumb{width:100%;height:240px;background:#eef6ff;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s;}
+.candidate:hover .thumb img{transform:scale(1.07);}
+.info{padding:20px;flex:1;display:flex;flex-direction:column;justify-content:space-between;}
+.info h3{font-size:1.2rem;margin-bottom:8px;}
+.votes-badge{
+  margin-top:6px;font-weight:700;color:var(--accent-2);
+  transition:transform 0.3s,color 0.3s;
+}
+.votes-badge.animate{transform:scale(1.3);color:var(--accent-3);}
+.actions{display:flex;justify-content:flex-end;margin-top:16px;}
+.vote-btn{
+  padding:12px 18px;
+  background:linear-gradient(90deg,var(--accent-1),var(--accent-3));
+  border:none;color:white;font-weight:700;border-radius:14px;cursor:pointer;transition:all 0.3s;
+}
+.vote-btn:hover{transform:scale(1.05);box-shadow:0 8px 16px rgba(0,0,0,0.2);}
+#ranking{margin-top:32px;}
+.ranking-item{margin-bottom:16px;transition:all 0.5s;position:relative;padding:6px 0;}
+.ranking-item span.bar{display:block;height:14px;background:var(--accent-2);border-radius:8px;transition:width 1s;}
+#payment-modal,#admin-panel{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background:rgba(0,0,0,0.55);display:none;
+  align-items:center;justify-content:center;z-index:9999;animation:fadeIn 0.3s;
+}
+@keyframes fadeIn{0%{opacity:0}100%{opacity:1}}
+.modal-content{
+  background:white;width:450px;padding:32px;border-radius:20px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.25);
+}
+.modal-content h3{margin-bottom:18px;color:var(--accent-2);}
+.modal-content label{margin-top:12px;display:block;font-weight:600;}
+.modal-content input, .modal-content select{
+  width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;margin-bottom:10px;
+}
+.modal-content button{
+  padding:12px 18px;width:100%;border-radius:14px;border:none;
+  background:var(--accent-2);color:white;font-weight:700;cursor:pointer;transition:all 0.3s;margin-top:10px;
+}
+.modal-content button:hover{transform:scale(1.05);}
+.admin-section{margin-top:20px;max-height:450px;overflow-y:auto;}
+.admin-card{
+  margin-bottom:14px;padding:12px;border:1px solid #eee;border-radius:12px;
+  display:flex;justify-content:space-between;align-items:center;transition:all 0.3s;
+}
+.admin-card button{padding:8px 14px;border:none;background:var(--accent-2);color:white;border-radius:10px;cursor:pointer;margin-left:8px;transition:0.3s;}
+.admin-card button.reject{background:#ff3c3c;}
+.admin-card input{width:80px;padding:6px;border-radius:6px;border:1px solid #ccc;}
+#payment-number{margin-bottom:10px;font-weight:600;}
+footer{text-align:center;margin-top:40px;color:var(--muted);}
+@media(max-width:900px){.grid{grid-template-columns:1fr;}.candidates{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="hero">
+<h1>Miss & Mister Master AHN 2025</h1>
+<div class="subtitle">Votez pour vos candidats préférés !</div>
+<div class="meta">
+<div>👥 <strong>11</strong> Candidats</div>
+<div>📈 <strong id="votes-count">0</strong> Votes</div>
+</div>
+<button class="admin-btn">🔒 Admin</button>
+</header>
+<div class="grid">
+<main>
+<div class="card">
+<h2 style="color:var(--accent-2);margin-bottom:12px;">Candidates Miss Master</h2>
+<div class="candidates" id="miss-list"></div>
+<h2 style="color:var(--accent-2);margin-top:32px;margin-bottom:12px;">Candidates Mister Master</h2>
+<div class="candidates" id="mister-list"></div>
+<h2 style="color:var(--accent-3);margin-top:32px;">Classement</h2>
+<div id="ranking"></div>
+</div>
+</main>
+</div>
+<footer>© Comité de Parrainage — Votes validés par l’admin uniquement.</footer>
+</div>
+
+<!-- Payment Modal -->
+<div id="payment-modal">
+<div class="modal-content">
+<h3>Paiement pour le vote</h3>
+<label>Nombre de votes :</label>
+<input type="number" id="vote-count" min="1" value="1">
+<label>Montant à payer :</label>
+<input type="text" id="payment-amount" value="100 FCFA" readonly>
+<label>Moyen de paiement :</label>
+<select id="payment-method">
+<option>MTN</option>
+<option>Orange Money</option>
+</select>
+<div id="payment-number">Numéro de paiement : 672445858 (MTN)</div>
+<label>Code transaction :</label>
+<input type="text" id="payment-code" placeholder="Entrez le code reçu par SMS">
+<button id="submit-payment">Envoyer pour validation</button>
+<button style="background:#eee;color:#333;" onclick="closePaymentModal()">Annuler</button>
+</div>
+</div>
+
+<!-- Admin Panel -->
+<div id="admin-panel">
+<div class="modal-content">
+<h2 style="color:var(--accent-2);">Panneau Admin</h2>
+<label>Mot de passe :</label>
+<input type="password" id="admin-pass">
+<button id="admin-login">Se connecter</button>
+<div id="admin-content" style="display:none;">
+<div class="admin-section" id="pending-list-section"></div>
+</div>
+<button onclick="closeAdminPanel()">Fermer</button>
+</div>
+</div>
+
+<script>
+// Données candidats
+let miss=[{id:'m1',name:'Miss 1',img:'https://via.placeholder.com/400x400?text=Miss+1',votes:0},{id:'m2',name:'Miss 2',img:'https://via.placeholder.com/400x400?text=Miss+2',votes:0},{id:'m3',name:'Miss 3',img:'https://via.placeholder.com/400x400?text=Miss+3',votes:0},{id:'m4',name:'Miss 4',img:'https://via.placeholder.com/400x400?text=Miss+4',votes:0},{id:'m5',name:'Miss 5',img:'https://via.placeholder.com/400x400?text=Miss+5',votes:0}];
+let mister=[{id:'b1',name:'Mister 1',img:'https://via.placeholder.com/400x400?text=Mister+1',votes:0},{id:'b2',name:'Mister 2',img:'https://via.placeholder.com/400x400?text=Mister+2',votes:0},{id:'b3',name:'Mister 3',img:'https://via.placeholder.com/400x400?text=Mister+3',votes:0},{id:'b4',name:'Mister 4',img:'https://via.placeholder.com/400x400?text=Mister+4',votes:0},{id:'b5',name:'Mister 5',img:'https://via.placeholder.com/400x400?text=Mister+5',votes:0},{id:'b6',name:'Mister 6',img:'https://via.placeholder.com/400x400?text=Mister+6',votes:0}];
+let allCandidates=miss.concat(mister),pendingTransactions=[],currentCandidateId=null;
+const pricePerVote=100;
+
+// Créer carte candidat
+function createCandidateEl(c){
+  const el=document.createElement('div'); el.className='candidate';
+  el.innerHTML=`<div class="thumb"><img src="${c.img}" alt="${c.name}"></div>
+  <div class="info"><h3>${c.name}</h3><div class="votes-badge" data-votes-id="${c.id}">Votes: ${c.votes}</div></div>
+  <div class="actions"><button class="vote-btn" data-id="${c.id}">Voter</button></div>`;
+  return el;
+}
+miss.forEach(m=>document.getElementById('miss-list').appendChild(createCandidateEl(m)));
+mister.forEach(m=>document.getElementById('mister-list').appendChild(createCandidateEl(m)));
+
+// Votes et classement
+function updateTotalVotes(){
+  const total=allCandidates.reduce((s,c)=>s+c.votes,0);
+  document.getElementById('votes-count').textContent=total;
+  const rankingDiv=document.getElementById('ranking');
+  const sorted=[...allCandidates].sort((a,b)=>b.votes-a.votes);
+  const maxVotes=Math.max(...allCandidates.map(c=>c.votes),1);
+  rankingDiv.innerHTML=sorted.map((c,i)=>`<div class="ranking-item">${i+1}. ${c.name} — ${c.votes} votes<span class="bar" style="width:${(c.votes/maxVotes)*100}%"></span></div>`).join('');
+}
+
+// Modal paiement
+function openPaymentModal(candidateId){currentCandidateId=candidateId;document.getElementById('vote-count').value=1;document.getElementById('payment-code').value='';document.getElementById('payment-amount').value=pricePerVote+' FCFA';document.getElementById('payment-number').textContent="Numéro de paiement : 672445858 (MTN)";document.getElementById('payment-modal').style.display='flex';}
+function closePaymentModal(){document.getElementById('payment-modal').style.display='none';}
+
+// Calcul montant automatiquement
+const voteCountInput = document.getElementById('vote-count');
+const paymentAmountInput = document.getElementById('payment-amount');
+voteCountInput.addEventListener('input', () => {
+    let count = parseInt(voteCountInput.value) || 1;
+    if (count < 1) count = 1;
+    voteCountInput.value = count;
+    paymentAmountInput.value = (count * pricePerVote) + " FCFA";
+});
+
+// Numéro selon moyen de paiement
+document.getElementById('payment-method').addEventListener('change',()=>{
+  const method=document.getElementById('payment-method').value;
+  const numberText = method==='MTN' ? '672445858 (MTN)' : '6932886326 (Orange Money)';
+  document.getElementById('payment-number').textContent='Numéro de paiement : '+numberText;
+});
+
+// Vote bouton
+document.querySelectorAll('.vote-btn').forEach(btn=>btn.addEventListener('click',e=>openPaymentModal(e.currentTarget.dataset.id)));
+
+// Soumettre paiement
+document.getElementById('submit-payment').addEventListener('click',()=>{
+  const method=document.getElementById('payment-method').value;
+  const code=document.getElementById('payment-code').value.trim();
+  const voteCount=parseInt(document.getElementById('vote-count').value)||1;
+  if(!code){alert('Veuillez entrer le code de transaction');return;}
+  pendingTransactions.push({candidateId:currentCandidateId,method,code,votes:voteCount});
+  closePaymentModal();alert('Paiement enregistré, en attente de validation admin.');
+  refreshPendingList();
+});
+
+// Admin panel
+document.querySelector('.admin-btn').addEventListener('click',()=>{document.getElementById('admin-panel').style.display='flex';});
+function closeAdminPanel(){document.getElementById('admin-panel').style.display='none';document.getElementById('admin-content').style.display='none';document.getElementById('admin-pass').value='';}
+
+// Login admin
+document.getElementById('admin-login').addEventListener('click',()=>{
+  const pass=document.getElementById('admin-pass').value;
+  if(pass!=='2025'){alert('Mot de passe incorrect');return;}
+  document.getElementById('admin-content').style.display='block';
+  refreshPendingList();
+});
+
+// Transactions en attente
+function refreshPendingList(){
+  const section=document.getElementById('pending-list-section'); section.innerHTML='<h3>Transactions en attente</h3>';
+  pendingTransactions.forEach((t,i)=>{
+    const c=allCandidates.find(c=>c.id===t.candidateId);
+    const div=document.createElement('div'); div.className='admin-card';
+    div.innerHTML=`<div>${c.name} — ${t.votes} vote(s) — ${t.method} — Code: ${t.code}</div>
+      <div><button onclick="validateTransaction(${i})">Valider</button><button class="reject" onclick="rejectTransaction(${i})">Rejeter</button></div>`;
+    section.appendChild(div);
+  });
+}
+function validateTransaction(i){
+  const t=pendingTransactions[i];
+  const c=allCandidates.find(c=>c.id===t.candidateId);
+  c.votes+=t.votes;
+  const span=document.querySelector(`[data-votes-id="${c.id}"]`);
+  if(span){span.textContent=c.votes;span.classList.add('animate');setTimeout(()=>span.classList.remove('animate'),600);}
+  updateTotalVotes();
+  pendingTransactions.splice(i,1);
+  refreshPendingList();
+}
+function rejectTransaction(i){pendingTransactions.splice(i,1);refreshPendingList();}
+
+updateTotalVotes();
+</script>
+</body>
+</html>
